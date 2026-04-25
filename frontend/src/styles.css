@@ -78,13 +78,15 @@
   --card-foreground: oklch(0.18 0.05 270);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.18 0.05 270);
-  --primary: oklch(0.27 0.13 274);              /* deep navy #1a1f5e */
+  --primary: oklch(0.27 0.13 274);
+  /* deep navy #1a1f5e */
   --primary-foreground: oklch(0.99 0.005 250);
   --secondary: oklch(0.96 0.01 250);
   --secondary-foreground: oklch(0.27 0.13 274);
   --muted: oklch(0.96 0.01 250);
   --muted-foreground: oklch(0.5 0.03 260);
-  --accent: oklch(0.72 0.13 185);               /* teal #00b5a5 */
+  --accent: oklch(0.72 0.13 185);
+  /* teal #00b5a5 */
   --accent-foreground: oklch(0.15 0.03 270);
   --destructive: oklch(0.6 0.24 27);
   --destructive-foreground: oklch(0.99 0.003 250);
@@ -171,27 +173,55 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
 }
 
 @layer utilities {
-  .bg-gradient-hero { background: var(--gradient-hero); }
-  .bg-gradient-teal { background: var(--gradient-teal); }
-  .bg-gradient-card { background: var(--gradient-card); }
-  .shadow-elegant { box-shadow: var(--shadow-elegant); }
-  .shadow-glow { box-shadow: var(--shadow-glow); }
-  .shadow-card { box-shadow: var(--shadow-card); }
-  .text-balance { text-wrap: balance; }
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-teal {
+    background: var(--gradient-teal);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
 
   .ticker-track {
     animation: ticker 40s linear infinite;
   }
 
   @keyframes ticker {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
   }
 }

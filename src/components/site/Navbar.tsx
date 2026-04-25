@@ -8,8 +8,8 @@ const navLinks = [
   { to: "/", label: "Home" },
   { to: "/news", label: "News" },
   { to: "/markets", label: "Markets" },
+  { to: "/categories", label: "Categories" },
   { to: "/category/halal-investing", label: "Halal Investing" },
-  { to: "/category/islamic-banking", label: "Islamic Banking" },
   { to: "/about", label: "About" },
 ] as const;
 

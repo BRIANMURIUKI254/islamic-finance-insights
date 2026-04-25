@@ -1,0 +1,182 @@
+export interface Article {
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  authorId: string;
+  publishedAt: string;
+  readTime: number;
+  thumbnail: string;
+  featured?: boolean;
+  region: string;
+  status?: "Published" | "Draft";
+}
+
+const img = (id: string) =>
+  `https://images.unsplash.com/photo-${id}?w=1200&q=80&auto=format&fit=crop`;
+
+export const articles: Article[] = [
+  {
+    slug: "global-sukuk-issuance-record-2025",
+    title: "Global Sukuk Issuance Hits Record $250B in 2025",
+    excerpt: "A surge in sovereign and corporate Sukuk takes the global market past a quarter-trillion dollars for the first time, led by GCC and Malaysia.",
+    content: "Global Sukuk issuance has crossed the $250 billion milestone in 2025, marking a 22% year-on-year increase as sovereigns and corporates tap into deep liquidity from Gulf and Southeast Asian investors. The rally has been driven by Saudi Arabia's record sovereign program, Indonesia's green Sukuk auctions, and a wave of corporate refinancing in the UAE. Analysts say structural demand from Islamic banks needing high-quality liquid assets has compressed spreads to multi-year tights.\n\nMalaysia continues to dominate the ringgit-denominated market with RM 180 billion of new paper, while dollar-denominated issuance from the GCC accounts for nearly 60% of cross-border volumes. ESG-labeled Sukuk grew 41% as issuers tied proceeds to renewable energy and water projects.",
+    category: "sukuk",
+    authorId: "amina-rahman",
+    publishedAt: "2025-04-22",
+    readTime: 6,
+    thumbnail: img("1611974789855-9c2a0a7236a3"),
+    featured: true,
+    region: "Global",
+    status: "Published",
+  },
+  {
+    slug: "malaysia-shariah-etf-launch",
+    title: "Malaysia Launches New Shariah-Compliant ETF Targeting AI Sector",
+    excerpt: "Bursa Malaysia debuts a tech-focused Shariah ETF screening AI and semiconductor leaders, opening a new chapter for halal thematic investing.",
+    content: "Bursa Malaysia has officially listed the country's first Shariah-compliant exchange-traded fund focused on global AI and semiconductor leaders. The ETF screens names against AAOIFI standards and excludes companies with excessive interest-bearing debt or non-compliant revenue streams.",
+    category: "halal-investing",
+    authorId: "yusuf-malik",
+    publishedAt: "2025-04-20",
+    readTime: 5,
+    thumbnail: img("1639762681485-074b7f938ba0"),
+    featured: true,
+    region: "Asia",
+    status: "Published",
+  },
+  {
+    slug: "saudi-islamic-fintech-regulation",
+    title: "Saudi Arabia Expands Islamic Fintech Regulations",
+    excerpt: "SAMA unveils a new framework for Shariah-compliant digital lenders, neobanks, and BNPL providers, aiming to triple sector GMV by 2027.",
+    content: "The Saudi Central Bank (SAMA) has issued an expanded regulatory framework for Islamic fintech firms, covering digital banks, BNPL platforms, and embedded-finance providers. The framework introduces a tiered license model and a sandbox extension specifically for Shariah-compliant innovations.",
+    category: "islamic-banking",
+    authorId: "omar-siddiq",
+    publishedAt: "2025-04-18",
+    readTime: 4,
+    thumbnail: img("1554224155-6726b3ff858f"),
+    region: "GCC",
+    status: "Published",
+  },
+  {
+    slug: "kenya-islamic-banking-growth",
+    title: "Kenya's Islamic Banking Sector Grows 34% YoY",
+    excerpt: "East Africa emerges as Islamic finance's next frontier, with Kenyan banks reporting record deposit inflows and SME financing demand.",
+    content: "Kenya's Islamic banking sector recorded a 34% year-on-year growth in assets, signaling Sub-Saharan Africa's expanding role in Islamic finance. Deposits at the country's two full-fledged Islamic banks rose to KES 95 billion.",
+    category: "islamic-banking",
+    authorId: "yusuf-malik",
+    publishedAt: "2025-04-15",
+    readTime: 5,
+    thumbnail: img("1523906834658-6e24ef2386f9"),
+    region: "Africa",
+    status: "Published",
+  },
+  {
+    slug: "takaful-market-2030-projection",
+    title: "Takaful Market Projected to Reach $97B by 2030",
+    excerpt: "S&P Global forecasts robust 12% CAGR for the global Takaful industry, driven by digital distribution and regulatory tailwinds.",
+    content: "The global Takaful market is projected to reach $97 billion in gross written contributions by 2030, according to a new S&P Global report. Family Takaful is expected to outpace general Takaful for the first time as digital distribution channels mature.",
+    category: "takaful",
+    authorId: "layla-hassan",
+    publishedAt: "2025-04-12",
+    readTime: 7,
+    thumbnail: img("1556742049-0cfed4f6a45d"),
+    featured: true,
+    region: "Global",
+    status: "Published",
+  },
+  {
+    slug: "uae-crypto-halal-guidelines",
+    title: "UAE Central Bank Issues New Crypto Halal Guidelines",
+    excerpt: "A landmark advisory clarifies the Shariah status of stablecoins, staking, and tokenized real assets across the Emirates.",
+    content: "The Central Bank of the UAE, in coordination with the Higher Shariah Authority, has released comprehensive guidelines clarifying the Shariah permissibility of various digital asset activities. The guidance distinguishes between asset-backed stablecoins (broadly permissible) and algorithmic ones (impermissible).",
+    category: "global-markets",
+    authorId: "omar-siddiq",
+    publishedAt: "2025-04-10",
+    readTime: 6,
+    thumbnail: img("1639762681057-408e52192e55"),
+    region: "GCC",
+    status: "Published",
+  },
+  {
+    slug: "indonesia-green-sukuk",
+    title: "Indonesia Prices $3B Green Sukuk at Record Tight Spread",
+    excerpt: "Jakarta returns to international markets with a heavily oversubscribed sustainability Sukuk, reaffirming its leadership in green Islamic finance.",
+    content: "Indonesia priced a $3 billion green Sukuk in dual tranches, with order books peaking at $11 billion. Proceeds will fund renewable energy and climate adaptation projects across the archipelago.",
+    category: "sukuk",
+    authorId: "amina-rahman",
+    publishedAt: "2025-04-08",
+    readTime: 4,
+    thumbnail: img("1497436072909-60f360e1d4b1"),
+    region: "Asia",
+    status: "Published",
+  },
+  {
+    slug: "zakat-digital-platforms",
+    title: "Digital Zakat Platforms Process $4.2B in Record Ramadan",
+    excerpt: "Mobile-first Zakat collection platforms shattered records this Ramadan, channeling unprecedented funds to verified beneficiaries worldwide.",
+    content: "Digital Zakat platforms processed an estimated $4.2 billion in donations during Ramadan 2025, a 58% increase from the previous year. Platforms now use AI-driven nisab calculators and on-chain disbursement tracking.",
+    category: "zakat-waqf",
+    authorId: "layla-hassan",
+    publishedAt: "2025-04-05",
+    readTime: 5,
+    thumbnail: img("1532629345422-7515f3d16bb6"),
+    region: "Global",
+    status: "Published",
+  },
+  {
+    slug: "qatar-islamic-bank-ai",
+    title: "Qatar Islamic Bank Deploys AI for Murabaha Underwriting",
+    excerpt: "QIB rolls out machine learning models to automate Murabaha credit decisions, cutting approval times from days to minutes.",
+    content: "Qatar Islamic Bank has launched an AI-powered underwriting engine for its retail Murabaha financing products, becoming one of the first Islamic banks globally to fully automate Shariah-compliant credit decisioning.",
+    category: "islamic-banking",
+    authorId: "yusuf-malik",
+    publishedAt: "2025-04-02",
+    readTime: 4,
+    thumbnail: img("1551288049-bebda4e38f71"),
+    region: "GCC",
+    status: "Published",
+  },
+  {
+    slug: "waqf-real-estate-london",
+    title: "London Waqf Fund Acquires £180M Mixed-Use Portfolio",
+    excerpt: "A new UK-based Waqf vehicle completes its largest acquisition to date, signaling institutional appetite for endowment-style real estate.",
+    content: "A London-headquartered Waqf fund has closed on a £180 million acquisition of a mixed-use portfolio, with rental income earmarked for educational scholarships across 12 countries.",
+    category: "zakat-waqf",
+    authorId: "layla-hassan",
+    publishedAt: "2025-03-30",
+    readTime: 5,
+    thumbnail: img("1486325212027-8081e485255e"),
+    region: "Europe",
+    status: "Published",
+  },
+  {
+    slug: "gcc-takaful-consolidation",
+    title: "GCC Takaful Operators Eye Cross-Border Consolidation",
+    excerpt: "Pressure on margins and scale economics drive a wave of M&A talks among Gulf Takaful firms.",
+    content: "Several mid-sized GCC Takaful operators are in advanced merger talks as regulators push for consolidation to improve solvency and competitiveness against conventional insurers.",
+    category: "takaful",
+    authorId: "amina-rahman",
+    publishedAt: "2025-03-28",
+    readTime: 6,
+    thumbnail: img("1444653614773-995cb1ef9efa"),
+    region: "GCC",
+    status: "Published",
+  },
+  {
+    slug: "halal-private-equity-rise",
+    title: "Halal Private Equity Funds Cross $40B in Dry Powder",
+    excerpt: "Shariah-compliant PE managers raise record capital as institutional LPs seek ethical and uncorrelated returns.",
+    content: "Shariah-compliant private equity has reached an estimated $40 billion in committed but undeployed capital. Sovereign wealth funds and family offices in the GCC are leading allocators.",
+    category: "halal-investing",
+    authorId: "layla-hassan",
+    publishedAt: "2025-03-25",
+    readTime: 5,
+    thumbnail: img("1460925895917-afdab827c52f"),
+    region: "Global",
+    status: "Published",
+  },
+];
+
+export const getArticleBySlug = (slug: string) => articles.find((a) => a.slug === slug);
+export const getArticlesByCategory = (cat: string) => articles.filter((a) => a.category === cat);

@@ -9,51 +9,214 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as SiteRouteImport } from './routes/_site'
+import { Route as SiteIndexRouteImport } from './routes/_site.index'
+import { Route as SiteSubscribeRouteImport } from './routes/_site.subscribe'
+import { Route as SiteNewsRouteImport } from './routes/_site.news'
+import { Route as SiteMarketsRouteImport } from './routes/_site.markets'
+import { Route as SiteAboutRouteImport } from './routes/_site.about'
+import { Route as SiteCategorySlugRouteImport } from './routes/_site.category.$slug'
+import { Route as SiteArticleSlugRouteImport } from './routes/_site.article.$slug'
 
-const IndexRoute = IndexRouteImport.update({
+const SiteRoute = SiteRouteImport.update({
+  id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteSubscribeRoute = SiteSubscribeRouteImport.update({
+  id: '/subscribe',
+  path: '/subscribe',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteNewsRoute = SiteNewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteMarketsRoute = SiteMarketsRouteImport.update({
+  id: '/markets',
+  path: '/markets',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteAboutRoute = SiteAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteCategorySlugRoute = SiteCategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteArticleSlugRoute = SiteArticleSlugRouteImport.update({
+  id: '/article/$slug',
+  path: '/article/$slug',
+  getParentRoute: () => SiteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof SiteIndexRoute
+  '/about': typeof SiteAboutRoute
+  '/markets': typeof SiteMarketsRoute
+  '/news': typeof SiteNewsRoute
+  '/subscribe': typeof SiteSubscribeRoute
+  '/article/$slug': typeof SiteArticleSlugRoute
+  '/category/$slug': typeof SiteCategorySlugRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/about': typeof SiteAboutRoute
+  '/markets': typeof SiteMarketsRoute
+  '/news': typeof SiteNewsRoute
+  '/subscribe': typeof SiteSubscribeRoute
+  '/': typeof SiteIndexRoute
+  '/article/$slug': typeof SiteArticleSlugRoute
+  '/category/$slug': typeof SiteCategorySlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_site': typeof SiteRouteWithChildren
+  '/_site/about': typeof SiteAboutRoute
+  '/_site/markets': typeof SiteMarketsRoute
+  '/_site/news': typeof SiteNewsRoute
+  '/_site/subscribe': typeof SiteSubscribeRoute
+  '/_site/': typeof SiteIndexRoute
+  '/_site/article/$slug': typeof SiteArticleSlugRoute
+  '/_site/category/$slug': typeof SiteCategorySlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/markets'
+    | '/news'
+    | '/subscribe'
+    | '/article/$slug'
+    | '/category/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/about'
+    | '/markets'
+    | '/news'
+    | '/subscribe'
+    | '/'
+    | '/article/$slug'
+    | '/category/$slug'
+  id:
+    | '__root__'
+    | '/_site'
+    | '/_site/about'
+    | '/_site/markets'
+    | '/_site/news'
+    | '/_site/subscribe'
+    | '/_site/'
+    | '/_site/article/$slug'
+    | '/_site/category/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  SiteRoute: typeof SiteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_site/': {
+      id: '/_site/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/subscribe': {
+      id: '/_site/subscribe'
+      path: '/subscribe'
+      fullPath: '/subscribe'
+      preLoaderRoute: typeof SiteSubscribeRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/news': {
+      id: '/_site/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof SiteNewsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/markets': {
+      id: '/_site/markets'
+      path: '/markets'
+      fullPath: '/markets'
+      preLoaderRoute: typeof SiteMarketsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/about': {
+      id: '/_site/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof SiteAboutRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/category/$slug': {
+      id: '/_site/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/category/$slug'
+      preLoaderRoute: typeof SiteCategorySlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/article/$slug': {
+      id: '/_site/article/$slug'
+      path: '/article/$slug'
+      fullPath: '/article/$slug'
+      preLoaderRoute: typeof SiteArticleSlugRouteImport
+      parentRoute: typeof SiteRoute
     }
   }
 }
 
+interface SiteRouteChildren {
+  SiteAboutRoute: typeof SiteAboutRoute
+  SiteMarketsRoute: typeof SiteMarketsRoute
+  SiteNewsRoute: typeof SiteNewsRoute
+  SiteSubscribeRoute: typeof SiteSubscribeRoute
+  SiteIndexRoute: typeof SiteIndexRoute
+  SiteArticleSlugRoute: typeof SiteArticleSlugRoute
+  SiteCategorySlugRoute: typeof SiteCategorySlugRoute
+}
+
+const SiteRouteChildren: SiteRouteChildren = {
+  SiteAboutRoute: SiteAboutRoute,
+  SiteMarketsRoute: SiteMarketsRoute,
+  SiteNewsRoute: SiteNewsRoute,
+  SiteSubscribeRoute: SiteSubscribeRoute,
+  SiteIndexRoute: SiteIndexRoute,
+  SiteArticleSlugRoute: SiteArticleSlugRoute,
+  SiteCategorySlugRoute: SiteCategorySlugRoute,
+}
+
+const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  SiteRoute: SiteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

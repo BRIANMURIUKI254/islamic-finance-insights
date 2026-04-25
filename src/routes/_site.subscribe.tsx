@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { addSubscriber, isSubscribed } from "@/lib/subscribers";
 
 export const Route = createFileRoute("/_site/subscribe")({
   head: () => ({
@@ -72,7 +73,12 @@ function SubscribePage() {
         <div className="max-w-2xl mx-auto px-4 text-center">
           <h2 className="font-display font-bold text-3xl text-navy">Just want the free brief?</h2>
           <form
-            onSubmit={(e) => { e.preventDefault(); if (email) setDone(true); }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!email) return;
+              addSubscriber(email, "Daily");
+              if (isSubscribed(email)) setDone(true);
+            }}
             className="mt-6 flex flex-col sm:flex-row gap-3"
           >
             <input

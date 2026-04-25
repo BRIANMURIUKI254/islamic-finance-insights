@@ -10,11 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SiteRouteImport } from './routes/_site'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as SiteIndexRouteImport } from './routes/_site.index'
+import { Route as AdminLayoutRouteImport } from './routes/admin/_layout'
 import { Route as SiteSubscribeRouteImport } from './routes/_site.subscribe'
 import { Route as SiteNewsRouteImport } from './routes/_site.news'
 import { Route as SiteMarketsRouteImport } from './routes/_site.markets'
 import { Route as SiteAboutRouteImport } from './routes/_site.about'
+import { Route as AdminLayoutSubscribersRouteImport } from './routes/admin/_layout.subscribers'
+import { Route as AdminLayoutSettingsRouteImport } from './routes/admin/_layout.settings'
+import { Route as AdminLayoutDashboardRouteImport } from './routes/admin/_layout.dashboard'
+import { Route as AdminLayoutCategoriesRouteImport } from './routes/admin/_layout.categories'
+import { Route as AdminLayoutArticlesRouteImport } from './routes/admin/_layout.articles'
 import { Route as SiteCategorySlugRouteImport } from './routes/_site.category.$slug'
 import { Route as SiteArticleSlugRouteImport } from './routes/_site.article.$slug'
 
@@ -22,10 +29,20 @@ const SiteRoute = SiteRouteImport.update({
   id: '/_site',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => SiteRoute,
+} as any)
+const AdminLayoutRoute = AdminLayoutRouteImport.update({
+  id: '/admin/_layout',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SiteSubscribeRoute = SiteSubscribeRouteImport.update({
   id: '/subscribe',
@@ -47,6 +64,31 @@ const SiteAboutRoute = SiteAboutRouteImport.update({
   path: '/about',
   getParentRoute: () => SiteRoute,
 } as any)
+const AdminLayoutSubscribersRoute = AdminLayoutSubscribersRouteImport.update({
+  id: '/subscribers',
+  path: '/subscribers',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
+const AdminLayoutSettingsRoute = AdminLayoutSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
+const AdminLayoutDashboardRoute = AdminLayoutDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
+const AdminLayoutCategoriesRoute = AdminLayoutCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
+const AdminLayoutArticlesRoute = AdminLayoutArticlesRouteImport.update({
+  id: '/articles',
+  path: '/articles',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
 const SiteCategorySlugRoute = SiteCategorySlugRouteImport.update({
   id: '/category/$slug',
   path: '/category/$slug',
@@ -64,17 +106,30 @@ export interface FileRoutesByFullPath {
   '/markets': typeof SiteMarketsRoute
   '/news': typeof SiteNewsRoute
   '/subscribe': typeof SiteSubscribeRoute
+  '/admin': typeof AdminLayoutRouteWithChildren
+  '/admin/': typeof AdminIndexRoute
   '/article/$slug': typeof SiteArticleSlugRoute
   '/category/$slug': typeof SiteCategorySlugRoute
+  '/admin/articles': typeof AdminLayoutArticlesRoute
+  '/admin/categories': typeof AdminLayoutCategoriesRoute
+  '/admin/dashboard': typeof AdminLayoutDashboardRoute
+  '/admin/settings': typeof AdminLayoutSettingsRoute
+  '/admin/subscribers': typeof AdminLayoutSubscribersRoute
 }
 export interface FileRoutesByTo {
   '/about': typeof SiteAboutRoute
   '/markets': typeof SiteMarketsRoute
   '/news': typeof SiteNewsRoute
   '/subscribe': typeof SiteSubscribeRoute
+  '/admin': typeof AdminIndexRoute
   '/': typeof SiteIndexRoute
   '/article/$slug': typeof SiteArticleSlugRoute
   '/category/$slug': typeof SiteCategorySlugRoute
+  '/admin/articles': typeof AdminLayoutArticlesRoute
+  '/admin/categories': typeof AdminLayoutCategoriesRoute
+  '/admin/dashboard': typeof AdminLayoutDashboardRoute
+  '/admin/settings': typeof AdminLayoutSettingsRoute
+  '/admin/subscribers': typeof AdminLayoutSubscribersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -83,9 +138,16 @@ export interface FileRoutesById {
   '/_site/markets': typeof SiteMarketsRoute
   '/_site/news': typeof SiteNewsRoute
   '/_site/subscribe': typeof SiteSubscribeRoute
+  '/admin/_layout': typeof AdminLayoutRouteWithChildren
   '/_site/': typeof SiteIndexRoute
+  '/admin/': typeof AdminIndexRoute
   '/_site/article/$slug': typeof SiteArticleSlugRoute
   '/_site/category/$slug': typeof SiteCategorySlugRoute
+  '/admin/_layout/articles': typeof AdminLayoutArticlesRoute
+  '/admin/_layout/categories': typeof AdminLayoutCategoriesRoute
+  '/admin/_layout/dashboard': typeof AdminLayoutDashboardRoute
+  '/admin/_layout/settings': typeof AdminLayoutSettingsRoute
+  '/admin/_layout/subscribers': typeof AdminLayoutSubscribersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -95,17 +157,30 @@ export interface FileRouteTypes {
     | '/markets'
     | '/news'
     | '/subscribe'
+    | '/admin'
+    | '/admin/'
     | '/article/$slug'
     | '/category/$slug'
+    | '/admin/articles'
+    | '/admin/categories'
+    | '/admin/dashboard'
+    | '/admin/settings'
+    | '/admin/subscribers'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/about'
     | '/markets'
     | '/news'
     | '/subscribe'
+    | '/admin'
     | '/'
     | '/article/$slug'
     | '/category/$slug'
+    | '/admin/articles'
+    | '/admin/categories'
+    | '/admin/dashboard'
+    | '/admin/settings'
+    | '/admin/subscribers'
   id:
     | '__root__'
     | '/_site'
@@ -113,13 +188,22 @@ export interface FileRouteTypes {
     | '/_site/markets'
     | '/_site/news'
     | '/_site/subscribe'
+    | '/admin/_layout'
     | '/_site/'
+    | '/admin/'
     | '/_site/article/$slug'
     | '/_site/category/$slug'
+    | '/admin/_layout/articles'
+    | '/admin/_layout/categories'
+    | '/admin/_layout/dashboard'
+    | '/admin/_layout/settings'
+    | '/admin/_layout/subscribers'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   SiteRoute: typeof SiteRouteWithChildren
+  AdminLayoutRoute: typeof AdminLayoutRouteWithChildren
+  AdminIndexRoute: typeof AdminIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -131,12 +215,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_site/': {
       id: '/_site/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof SiteIndexRouteImport
       parentRoute: typeof SiteRoute
+    }
+    '/admin/_layout': {
+      id: '/admin/_layout'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminLayoutRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_site/subscribe': {
       id: '/_site/subscribe'
@@ -165,6 +263,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/about'
       preLoaderRoute: typeof SiteAboutRouteImport
       parentRoute: typeof SiteRoute
+    }
+    '/admin/_layout/subscribers': {
+      id: '/admin/_layout/subscribers'
+      path: '/subscribers'
+      fullPath: '/admin/subscribers'
+      preLoaderRoute: typeof AdminLayoutSubscribersRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
+    '/admin/_layout/settings': {
+      id: '/admin/_layout/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminLayoutSettingsRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
+    '/admin/_layout/dashboard': {
+      id: '/admin/_layout/dashboard'
+      path: '/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminLayoutDashboardRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
+    '/admin/_layout/categories': {
+      id: '/admin/_layout/categories'
+      path: '/categories'
+      fullPath: '/admin/categories'
+      preLoaderRoute: typeof AdminLayoutCategoriesRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
+    '/admin/_layout/articles': {
+      id: '/admin/_layout/articles'
+      path: '/articles'
+      fullPath: '/admin/articles'
+      preLoaderRoute: typeof AdminLayoutArticlesRouteImport
+      parentRoute: typeof AdminLayoutRoute
     }
     '/_site/category/$slug': {
       id: '/_site/category/$slug'
@@ -205,8 +338,30 @@ const SiteRouteChildren: SiteRouteChildren = {
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 
+interface AdminLayoutRouteChildren {
+  AdminLayoutArticlesRoute: typeof AdminLayoutArticlesRoute
+  AdminLayoutCategoriesRoute: typeof AdminLayoutCategoriesRoute
+  AdminLayoutDashboardRoute: typeof AdminLayoutDashboardRoute
+  AdminLayoutSettingsRoute: typeof AdminLayoutSettingsRoute
+  AdminLayoutSubscribersRoute: typeof AdminLayoutSubscribersRoute
+}
+
+const AdminLayoutRouteChildren: AdminLayoutRouteChildren = {
+  AdminLayoutArticlesRoute: AdminLayoutArticlesRoute,
+  AdminLayoutCategoriesRoute: AdminLayoutCategoriesRoute,
+  AdminLayoutDashboardRoute: AdminLayoutDashboardRoute,
+  AdminLayoutSettingsRoute: AdminLayoutSettingsRoute,
+  AdminLayoutSubscribersRoute: AdminLayoutSubscribersRoute,
+}
+
+const AdminLayoutRouteWithChildren = AdminLayoutRoute._addFileChildren(
+  AdminLayoutRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   SiteRoute: SiteRouteWithChildren,
+  AdminLayoutRoute: AdminLayoutRouteWithChildren,
+  AdminIndexRoute: AdminIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -13,7 +13,7 @@ export interface Article {
   status?: "Published" | "Draft";
 }
 
-const img = (id: number) =>
+const img = (id: string) =>
   `https://images.unsplash.com/photo-${id}?w=1200&q=80&auto=format&fit=crop`;
 
 export const articles: Article[] = [

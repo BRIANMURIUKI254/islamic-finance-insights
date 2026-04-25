@@ -1,9 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import { articles, getArticleBySlug } from "@/data/articles";
 import { authors } from "@/data/authors";
 import { categories } from "@/data/categories";
-import { Clock, Calendar, Twitter, Facebook, Linkedin, Link2 } from "lucide-react";
+import { Clock, Calendar, Twitter, Facebook, Linkedin, Link2, BookOpen, X } from "lucide-react";
 
 export const Route = createFileRoute("/_site/article/$slug")({
   loader: ({ params }) => {
@@ -39,9 +40,31 @@ function ArticlePage() {
   const author = authors.find((a) => a.id === article.authorId)!;
   const cat = categories.find((c) => c.slug === article.category)!;
   const related = articles.filter((a) => a.category === article.category && a.slug !== article.slug).slice(0, 3);
+  const [readerMode, setReaderMode] = useState(false);
 
   return (
     <article>
+      {/* Floating reader-mode toggle */}
+      <button
+        onClick={() => setReaderMode(true)}
+        className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-navy text-white shadow-elegant hover:bg-teal hover:text-navy transition-all"
+        aria-label="Enter reading mode"
+      >
+        <BookOpen className="h-4 w-4" />
+        <span className="text-sm font-semibold hidden sm:inline">Reading mode</span>
+      </button>
+
+      <AnimatePresence>
+        {readerMode && (
+          <ReaderMode
+            article={article}
+            author={author}
+            cat={cat}
+            onClose={() => setReaderMode(false)}
+          />
+        )}
+      </AnimatePresence>
+
       <div className="bg-navy text-white py-14">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link to="/news" className="text-xs text-teal hover:underline">← All News</Link>

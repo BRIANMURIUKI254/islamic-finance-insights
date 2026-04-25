@@ -16,6 +16,7 @@ import { Route as AdminLayoutRouteImport } from './routes/admin/_layout'
 import { Route as SiteSubscribeRouteImport } from './routes/_site.subscribe'
 import { Route as SiteNewsRouteImport } from './routes/_site.news'
 import { Route as SiteMarketsRouteImport } from './routes/_site.markets'
+import { Route as SiteCategoriesRouteImport } from './routes/_site.categories'
 import { Route as SiteAboutRouteImport } from './routes/_site.about'
 import { Route as AdminLayoutSubscribersRouteImport } from './routes/admin/_layout.subscribers'
 import { Route as AdminLayoutSettingsRouteImport } from './routes/admin/_layout.settings'
@@ -57,6 +58,11 @@ const SiteNewsRoute = SiteNewsRouteImport.update({
 const SiteMarketsRoute = SiteMarketsRouteImport.update({
   id: '/markets',
   path: '/markets',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteCategoriesRoute = SiteCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteAboutRoute = SiteAboutRouteImport.update({
@@ -103,6 +109,7 @@ const SiteArticleSlugRoute = SiteArticleSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
   '/about': typeof SiteAboutRoute
+  '/categories': typeof SiteCategoriesRoute
   '/markets': typeof SiteMarketsRoute
   '/news': typeof SiteNewsRoute
   '/subscribe': typeof SiteSubscribeRoute
@@ -118,6 +125,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/about': typeof SiteAboutRoute
+  '/categories': typeof SiteCategoriesRoute
   '/markets': typeof SiteMarketsRoute
   '/news': typeof SiteNewsRoute
   '/subscribe': typeof SiteSubscribeRoute
@@ -135,6 +143,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_site': typeof SiteRouteWithChildren
   '/_site/about': typeof SiteAboutRoute
+  '/_site/categories': typeof SiteCategoriesRoute
   '/_site/markets': typeof SiteMarketsRoute
   '/_site/news': typeof SiteNewsRoute
   '/_site/subscribe': typeof SiteSubscribeRoute
@@ -154,6 +163,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/categories'
     | '/markets'
     | '/news'
     | '/subscribe'
@@ -169,6 +179,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/about'
+    | '/categories'
     | '/markets'
     | '/news'
     | '/subscribe'
@@ -185,6 +196,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_site'
     | '/_site/about'
+    | '/_site/categories'
     | '/_site/markets'
     | '/_site/news'
     | '/_site/subscribe'
@@ -257,6 +269,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteMarketsRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/categories': {
+      id: '/_site/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof SiteCategoriesRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/about': {
       id: '/_site/about'
       path: '/about'
@@ -318,6 +337,7 @@ declare module '@tanstack/react-router' {
 
 interface SiteRouteChildren {
   SiteAboutRoute: typeof SiteAboutRoute
+  SiteCategoriesRoute: typeof SiteCategoriesRoute
   SiteMarketsRoute: typeof SiteMarketsRoute
   SiteNewsRoute: typeof SiteNewsRoute
   SiteSubscribeRoute: typeof SiteSubscribeRoute
@@ -328,6 +348,7 @@ interface SiteRouteChildren {
 
 const SiteRouteChildren: SiteRouteChildren = {
   SiteAboutRoute: SiteAboutRoute,
+  SiteCategoriesRoute: SiteCategoriesRoute,
   SiteMarketsRoute: SiteMarketsRoute,
   SiteNewsRoute: SiteNewsRoute,
   SiteSubscribeRoute: SiteSubscribeRoute,

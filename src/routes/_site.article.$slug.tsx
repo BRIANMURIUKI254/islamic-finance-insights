@@ -94,7 +94,7 @@ function ArticlePage() {
             viewport={{ once: true }}
             className="prose prose-lg max-w-none font-body"
           >
-            {article.content.split("\n\n").map((p, i) => (
+            {article.content.split("\n\n").map((p: string, i: number) => (
               <p key={i} className="text-lg leading-relaxed text-foreground/85 mb-5">{p}</p>
             ))}
           </motion.div>
